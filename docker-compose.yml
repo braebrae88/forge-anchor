@@ -1,0 +1,12 @@
+version: "3.8"
+
+services:
+  forge-anchor:
+    build: .
+    ports:
+      - "3460:3460"
+    env_file: .env
+    volumes:
+      - ./data:/app/data
+      - ./uploads:/app/uploads
+    restart: unless-stopped
